@@ -6,7 +6,8 @@
  *
  * Empty URL is allowed (composition treats it as "no asset").
  */
-const SAFE_URL = /^https?:\/\/[^\s'"<>]+$/;
+// http(s) URL, or a bare filename (no scheme/slashes) resolved inside the project dir.
+const SAFE_URL = /^(https?:\/\/[^\s'"<>]+|[\w][\w.-]*)$/;
 
 function htmlEscape(value: unknown): string {
   return String(value)
@@ -22,7 +23,7 @@ function sanitizeUrl(raw: unknown): string {
   if (s === '') return '';
   if (!SAFE_URL.test(s)) {
     throw new Error(
-      `Unsafe URL value "${s.substring(0, 60)}" — only http(s) URLs allowed in template vars.`,
+      `Unsafe URL value "${s.substring(0, 60)}" — only http(s) URLs or bare filenames allowed in template vars.`,
     );
   }
   return s;
