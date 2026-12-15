@@ -1,8 +1,7 @@
 /**
- * Hyperframes render driver. Hyperframes' variable injector only
- * accepts http(s) URLs for video sources, so we spin up a tiny local
- * HTTP server on a random port and pass `http://localhost:PORT/video`
- * into the composition. Server is torn down after each render.
+ * Hyperframes render driver. The source video is copied into the render
+ * project dir and referenced by relative path (hyperframes >= 0.9 refuses
+ * non-HTTPS remote sources, including http://localhost).
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,22 +25,12 @@ export async function renderCaptions(input: EngineRenderInput): Promise<void> {
   const captionPresetCssBlock = `<script>(function(){var s=document.createElement('style');s.textContent=${cssLiteral};document.head.appendChild(s);})();</script>`;
   const captionPresetTimelineJsBlock = block.timelineJs ?? '';
 
-  // Spin up a local HTTP server that serves the source video.
-  const server = Bun.serve({
-    port: 0,
-    fetch(req) {
-      const url = new URL(req.url);
-      if (url.pathname === '/video') {
-        return new Response(Bun.file(input.videoPath));
-      }
-      return new Response('not found', { status: 404 });
-    },
-  });
-  const videoUrl = `http://localhost:${server.port}/video`;
-
   // Build the workdir: clone composition + inject variables.
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'captions-cli-'));
   try {
+    // Relative path inside the project dir: hyperframes >= 0.9 rejects http://localhost sources.
+    const videoUrl = 'source-video.mp4';
+    fs.copyFileSync(input.videoPath, path.join(workDir, videoUrl));
     const cuesB64 = Buffer.from(JSON.stringify(input.cues), 'utf-8').toString('base64');
     const rendered = injectVariables(compositionHtml, {
       durationSeconds: input.durationSeconds,
@@ -63,7 +52,6 @@ export async function renderCaptions(input: EngineRenderInput): Promise<void> {
     fs.mkdirSync(path.dirname(input.outputPath), { recursive: true });
     await runHyperframesCli(workDir, input.outputPath);
   } finally {
-    server.stop();
     fs.rmSync(workDir, { recursive: true, force: true });
   }
 }
