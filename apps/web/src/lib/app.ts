@@ -11,6 +11,8 @@ import { groupWordsIntoCues, type Cue, type Word, type PresetInput } from '@capt
 import { PRESETS } from '@captions-cli/engine-hf/presets';
 import type { HfPresetBuilder } from '@captions-cli/engine-hf';
 import { getExportEngine } from './export';
+import { initLeadForm } from './lead-form';
+import type { Dict as UiDict, Locale } from '../i18n';
 
 interface TestHooks {
   /** Replace whisper with a stub (avoids model download in tests). */
@@ -57,7 +59,7 @@ function allowedTiers(tier: string | null): string[] {
 
 export function initApp() {
   const t = readJson<Dict>('ws-i18n', {});
-  const cfg = readJson<{ locale: string; buyUrl: string }>('ws-config', { locale: 'en', buyUrl: '' });
+  const cfg = readJson<{ locale: Locale; buyUrl: string }>('ws-config', { locale: 'en', buyUrl: '' });
 
   const fileInput = $<HTMLInputElement>('file-input');
   const dropzone = document.querySelector<HTMLElement>('[data-dropzone]');
@@ -512,6 +514,7 @@ export function initApp() {
   syncModelToLang();
 
   void loadPreviews();
+  initLeadForm(cfg.locale, (t as unknown as UiDict).email);
 
   // Restore unlock state on load from the cached token + pack.
   const savedToken = localStorage.getItem(TOKEN_KEY);
