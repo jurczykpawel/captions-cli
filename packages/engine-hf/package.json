@@ -11,6 +11,6 @@
   },
   "dependencies": {
     "@captions-cli/core": "workspace:*",
-    "hyperframes": "^0.9.59"
+    "hyperframes": "^0.10.15"
   }
 }
