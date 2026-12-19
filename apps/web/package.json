@@ -18,11 +18,11 @@
     "aws4fetch": "^1.0.20",
     "fflate": "^0.8.3",
     "gsap": "^3.15.1",
-    "mediabunny": "^1.66.0",
-    "vanilla-cookieconsent": "^3.3.0"
+    "mediabunny": "^1.66.5",
+    "vanilla-cookieconsent": "^3.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.2"
   }
 }
