@@ -54,7 +54,7 @@ describe('POST /api/sellf-webhook', () => {
     expect(fetchMock).toHaveBeenCalledTimes(0);
   });
 
-  test('200 with no token (e.g. free event pre-patch) — no email', async () => {
+  test('200 with no token — no email', async () => {
     const fetchMock = mock(() => Promise.resolve(new Response('', { status: 200 })));
     globalThis.fetch = fetchMock as typeof fetch;
     const p = purchase();
@@ -79,6 +79,15 @@ describe('POST /api/sellf-webhook', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(sesUrl).toContain('amazonaws.com/v2/email'); // SES endpoint hit
     expect(sesBody).toContain('header.signature'); // the token is in the email body
+  });
+
+  test('lead.captured sends nothing: the store mails that token itself', async () => {
+    const fetchMock = mock(() => Promise.resolve(new Response('{}', { status: 200 })));
+    globalThis.fetch = fetchMock as typeof fetch;
+    const p = purchase({ product: { slug: 'captions-basic-styles' }, marketingConsent: false });
+    const res = await call(makeReq({ ...p, event: 'lead.captured' }));
+    expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(0);
   });
 
   test('200 ignored for an unrelated event', async () => {

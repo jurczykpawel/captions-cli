@@ -25,17 +25,15 @@ export interface Dict {
   email: {
     heading: string;
     desc: string;
+    label: string;
     placeholder: string;
     submit: string;
     submitting: string;
     success: string;
     error: string;
-    invalid: string;
-    waiting: string;
-    consentPrefix: string;
-    tos: string;
-    and: string;
+    rateLimit: string;
     privacy: string;
+    close: string;
   };
   exportUi: {
     heading: string;

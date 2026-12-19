@@ -22,9 +22,8 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   }
 
   const event = (body as { event?: string })?.event;
-  // Paid purchases + free-product opt-ins (the latter carries a token only once the
-  // Sellf free-product licensing patch is live).
-  if (event !== 'purchase.completed' && event !== 'lead.captured') {
+  // Free opt-ins (lead.captured) are not mailed here: Sellf delivers that token itself.
+  if (event !== 'purchase.completed') {
     return new Response('ignored', { status: 200 });
   }
 
@@ -43,7 +42,6 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   if (email && token) {
     await sendTokenEmail(env, email, token);
   }
-  // 200 even with no token (e.g. a free event before the Sellf licensing patch) so
-  // Sellf doesn't retry a delivery we can't make.
+  // 200 even with no token so Sellf doesn't retry a delivery we can't make.
   return new Response('ok', { status: 200 });
 };
