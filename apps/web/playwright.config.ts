@@ -24,7 +24,7 @@ export default defineConfig({
     // Install the full pack (basic+premium) before the build so the served app
     // has every tier; no-op on a free clone with no private packs. globalTeardown
     // restores the free-only state afterwards.
-    command: `[ -d ../../packs/hf/premium ] && bash ../../scripts/install-pack.sh premium; KEEP_DEV=1 bun run build && bun run astro preview --port ${PORT}`,
+    command: `[ -d ../../packs/hf/premium ] && bash ../../scripts/install-pack.sh premium; KEEP_DEV=1 bun run build && ASTRO_PREVIEW_BACKGROUND=0 bun run astro preview --port ${PORT}`,
     port: PORT,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
