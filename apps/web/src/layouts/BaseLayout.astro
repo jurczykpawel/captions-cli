@@ -1,8 +1,6 @@
 ---
 import '../styles/tokens.css';
 import { getDict, localePath, type Locale } from '../i18n';
-import Analytics from '../components/Analytics.astro';
-import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 
 interface Props {
   locale: Locale;
@@ -10,6 +8,22 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
+// Consent module: served from this domain by the shared cookiestack-edge Worker
+// (/_c/consent.js; public/_c/consent.js is the byte-identical fallback copy).
+const consentConfig = {
+  sourceBrand: 'captions',
+  gtmId: import.meta.env.PUBLIC_GTM_ID || undefined,
+  tools: ['ga4'],
+  umami: import.meta.env.PUBLIC_UMAMI_WEBSITE_ID
+    ? {
+        websiteId: import.meta.env.PUBLIC_UMAMI_WEBSITE_ID,
+        src: import.meta.env.PUBLIC_UMAMI_SRC || 'https://stats.techskills.academy/script.js',
+        domains: 'captions.techskills.academy',
+      }
+    : undefined,
+  policyHref: locale === 'pl' ? '/pl/privacy' : '/privacy',
+  cookie: { name: 'captions_consent', days: 365, storageKey: 'captions_cc_v1' },
+};
 const other: Locale = locale === 'en' ? 'pl' : 'en';
 ---
 
@@ -24,10 +38,10 @@ const other: Locale = locale === 'en' ? 'pl' : 'en';
     <meta property="og:description" content={t.meta.description} />
     <meta name="theme-color" content="#0b0d10" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Analytics />
+    <script type="application/json" id="visitor-prefs-config" set:html={JSON.stringify(consentConfig).replace(/</g, '\\u003c')} />
+    <script is:inline src="/_c/consent.js"></script>
   </head>
   <body>
-    <AnalyticsConsent />
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href={localePath(locale)}>
