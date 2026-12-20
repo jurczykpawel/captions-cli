@@ -1,5 +1,5 @@
 ---
-import { getDict, type Locale } from '../i18n';
+import { getDict, localePath, type Locale } from '../i18n';
 import { presetsByTier } from '@captions-cli/engine-hf/presets';
 
 interface Props {
@@ -111,8 +111,7 @@ const label = (slug: string) =>
               <p class="faint">{t.premium.panelBody}</p>
             </div>
             <div class="premium-panel__buys">
-              <div data-sellf-embed data-product-slug="captions-basic-styles"
-                   data-modal="true" data-button-label={t.presets.basic}></div>
+              <button class="btn btn--primary" id="lead-open-btn" type="button">{t.presets.basic}</button>
               <div data-sellf-embed data-product-slug="captions-premium-styles"
                    data-modal="true" data-button-label={t.premium.buyBtn} data-show-price="true"></div>
             </div>
@@ -142,6 +141,24 @@ const label = (slug: string) =>
     </div>
   </div>
 </section>
+
+<dialog class="lead" id="lead-dialog" aria-labelledby="lead-heading">
+  <h2 id="lead-heading">{t.email.heading}</h2>
+  <p class="muted">{t.email.desc}</p>
+  <form class="lead__form" id="lead-form">
+    <label class="lead__field">{t.email.label}
+      <input type="email" id="lead-email" placeholder={t.email.placeholder} autocomplete="email" maxlength="254" required />
+    </label>
+    <label class="lead__consent" id="lead-consent-row" hidden>
+      <input type="checkbox" id="lead-consent" />
+      <span id="lead-consent-text"></span>
+    </label>
+    <button class="btn btn--primary" id="lead-submit" type="submit">{t.email.submit}</button>
+    <a class="faint" href={localePath(locale, 'privacy')} target="_blank">{t.email.privacy}</a>
+  </form>
+  <p id="lead-status" role="status"></p>
+  <button class="btn btn--ghost" id="lead-close" type="button">{t.email.close}</button>
+</dialog>
 
 <section class="container privacy">
   <div class="card privacy__card">
@@ -177,7 +194,7 @@ const label = (slug: string) =>
 
 <script id="ws-i18n" type="application/json" set:html={JSON.stringify(t)}></script>
 <script id="ws-config" type="application/json" set:html={JSON.stringify(config)}></script>
-<!-- Sellf embedded checkout: basic (free) + premium (paid) products, each issues a license token. -->
+<!-- Sellf embedded checkout for the paid product; the free one uses our lead form. -->
 <script src="https://sellf.techskills.academy/embed/v1/checkout.js" defer></script>
 <script>
   import { initApp } from '../lib/app';
@@ -209,6 +226,19 @@ const label = (slug: string) =>
   .upload__zone svg { color: var(--accent); margin-bottom: 0.5rem; }
   .upload__hint { font-size: 0.85rem; }
   .upload__error { color: var(--danger); padding: 1rem 0 0; font-size: 0.9rem; }
+
+  .lead {
+    width: min(28rem, calc(100vw - 2rem)); margin: auto; padding: 1.5rem; color: var(--text);
+    background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  }
+  .lead::backdrop { background: rgb(0 0 0 / 0.6); }
+  .lead h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .lead__form { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+  .lead__form[hidden], .lead__consent[hidden] { display: none; }
+  .lead__field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; }
+  .lead__consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; cursor: pointer; }
+  .lead__consent input { margin-top: 0.2rem; }
+  #lead-status { margin-block: 0.85rem; }
 
   .ws-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
   @media (min-width: 880px) { .ws-grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
