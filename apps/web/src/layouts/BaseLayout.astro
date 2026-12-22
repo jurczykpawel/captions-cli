@@ -8,22 +8,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
-// Consent module: served from this domain by the shared cookiestack-edge Worker
-// (/_c/consent.js; public/_c/consent.js is the byte-identical fallback copy).
-const consentConfig = {
-  sourceBrand: 'captions',
-  gtmId: import.meta.env.PUBLIC_GTM_ID || undefined,
-  tools: ['ga4'],
-  umami: import.meta.env.PUBLIC_UMAMI_WEBSITE_ID
-    ? {
-        websiteId: import.meta.env.PUBLIC_UMAMI_WEBSITE_ID,
-        src: import.meta.env.PUBLIC_UMAMI_SRC || 'https://stats.techskills.academy/script.js',
-        domains: 'captions.techskills.academy',
-      }
-    : undefined,
-  policyHref: locale === 'pl' ? '/pl/privacy' : '/privacy',
-  cookie: { name: 'captions_consent', days: 365, storageKey: 'captions_cc_v1' },
-};
+// Consent module: served by the shared cookiestack-edge Worker at /_c/consent.js with the settings of this host built in
+// (TrackStack, instances/tsa); public/_c/consent.js is the fallback copy, written by TrackStack `sync`.
+const consentConfig = { policyHref: locale === 'pl' ? '/pl/privacy' : '/privacy' };
 const other: Locale = locale === 'en' ? 'pl' : 'en';
 ---
 
