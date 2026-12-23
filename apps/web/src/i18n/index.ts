@@ -79,6 +79,7 @@ export interface Dict {
   };
   cli: { heading: string; body: string; cta: string };
   footer: { tagline: string; madeBy: string; brand: string; tos: string; privacy: string; cookies: string; source: string; tools: string; openSource: string };
+  notFound: { title: string; heading: string; text: string; home: string };
   legal: { privacyTitle: string; termsTitle: string; back: string };
 }
 

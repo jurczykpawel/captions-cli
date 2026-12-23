@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDict, localePath } from '../i18n';
+
+// Cloudflare Pages serves this for every unknown path; without it the site is
+// treated as an SPA and answers 200 with the home page.
+const t = getDict('en').notFound;
+---
+
+<BaseLayout locale="en" title={t.title} noindex>
+  <section class="container not-found">
+    <h1>{t.heading}</h1>
+    <p class="muted">{t.text}</p>
+    <p class="not-found__links">
+      <a href={localePath('en')}>{t.home}</a>
+      <a href={localePath('pl')} hreflang="pl" lang="pl">{getDict('pl').notFound.home}</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found { text-align: center; padding-block: clamp(4rem, 12vw, 8rem) 2rem; }
+  .not-found p { margin-top: 1rem; }
+  .not-found__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; }
+</style>

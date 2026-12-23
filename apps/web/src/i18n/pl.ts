@@ -124,6 +124,12 @@ export const pl: Dict = {
     tools: 'Narzędzia',
     openSource: 'Open source',
   },
+  notFound: {
+    title: 'Nie ma takiej strony — Captions',
+    heading: 'Nie ma takiej strony',
+    text: 'Sprawdź, czy w adresie nie ma literówki, albo zacznij od strony głównej.',
+    home: 'Strona główna po polsku',
+  },
   legal: {
     privacyTitle: 'Polityka prywatności',
     termsTitle: 'Regulamin',

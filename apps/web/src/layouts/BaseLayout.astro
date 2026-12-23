@@ -4,10 +4,13 @@ import { getDict, localePath, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
+  title?: string;
+  noindex?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, noindex } = Astro.props;
 const t = getDict(locale);
+const title = Astro.props.title ?? t.meta.title;
 // Consent module: served by the shared cookiestack-edge Worker at /_c/consent.js with the settings of this host built in
 // (TrackStack, instances/tsa); public/_c/consent.js is the fallback copy, written by TrackStack `sync`.
 const consentConfig = { policyHref: locale === 'pl' ? '/pl/privacy' : '/privacy' };
@@ -19,9 +22,10 @@ const other: Locale = locale === 'en' ? 'pl' : 'en';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={t.meta.description} />
-    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={t.meta.description} />
     <meta name="theme-color" content="#0b0d10" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

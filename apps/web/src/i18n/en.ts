@@ -124,6 +124,12 @@ export const en: Dict = {
     tools: 'Tools',
     openSource: 'Open source',
   },
+  notFound: {
+    title: 'Page not found — Captions',
+    heading: 'This page does not exist',
+    text: 'Check the address for a typo, or start again from the home page.',
+    home: 'Go to the home page',
+  },
   legal: {
     privacyTitle: 'Privacy Policy',
     termsTitle: 'Terms of Service',
