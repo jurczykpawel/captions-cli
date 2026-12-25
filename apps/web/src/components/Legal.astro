@@ -15,15 +15,16 @@ const content: Record<Locale, Record<'privacy' | 'terms', string>> = {
     privacy: `
 <p>This tool runs entirely in your browser. Your video and its transcript are processed locally on your device and are never uploaded to any server. We do not receive, see, or store your media.</p>
 <h2>What we collect</h2>
-<p>Basic visit statistics and, when you ask for extra caption styles or buy them, the details for your order. For the free styles we ask for your email address. It is processed by Sellf, our self-hosted store, to confirm the address, grant access and send your license token.</p>
-<p>Emails about our tools are a separate, optional consent (an unticked checkbox). You get the free styles without it. If you agree, you can unsubscribe using the link in every email.</p>
-<h2>Anti-spam</h2>
-<p>The email form is protected by Altcha, a privacy-friendly proof-of-work challenge. It does not track you.</p>
+<p>Basic visit statistics and what you enter in a form or an order.</p>
+<h2>Forms and email</h2>
+<p>When you send a form, you know that you are giving us your data and you agree that we use it for what you ask: to reply or to send you what you are waiting for. The same applies when you email us. The basis is Art. 6(1)(b) GDPR (your request or a contract) or (f) (answering your message). We send notifications and list emails only with your consent (a), which you can withdraw at any time. Giving your data is voluntary, but without it we cannot do what you ask.</p>
+<p>Sellf, our own store running on a server at Mikrus, handles the address you leave for the free styles and your order details. We also use Cloudflare and Amazon. If data leaves the European Economic Area, it is protected by the Data Privacy Framework or standard contractual clauses.</p>
+<p>We delete an unconfirmed address when the link in the email expires. We keep a confirmed one as long as you have access to the styles or until you ask us to delete it, and purchase data for the period of settlements and limitation of claims. We keep messages for 12 months from the last contact.</p>
 <h2>Cookies & local storage</h2>
 <p>With your consent we measure traffic (Google Analytics); without it we set no analytics cookies. Our own Umami server also collects visit statistics. A small flag (whether you unlocked the extra styles) is kept in your browser's local storage and never leaves your device.</p>
 <p>When you close an announcement on the website, your browser remembers it in its local storage (key <code>ogloszenia-zamkniete</code>), so that it does not come back. It also stores when it last showed an announcement window (key <code>ogloszenia-okno</code>), so that one appears at most once every 7 days. This information is not sent to us, and you remove it by clearing the site data in your browser.</p>
-<h2>Contact</h2>
-<p>Questions? Reach us via the project on GitHub.</p>`,
+<h2>Data controller and contact</h2>
+<p>The data controller is Paweł Jurczyk, trading as TechSkills Academy. For matters concerning your data, write to <a href="mailto:kontakt@techskills.academy">kontakt@techskills.academy</a>. You can also ask about the tool itself via the project on GitHub.</p>`,
     terms: `
 <p>This tool is provided free of charge, as is, without warranty of any kind. You use it at your own risk.</p>
 <h2>Your content</h2>
@@ -39,15 +40,16 @@ const content: Record<Locale, Record<'privacy' | 'terms', string>> = {
     privacy: `
 <p>To narzędzie działa w całości w Twojej przeglądarce. Twoje wideo i jego transkrypcja są przetwarzane lokalnie na Twoim urządzeniu i nigdy nie są wysyłane na żaden serwer. Nie otrzymujemy, nie widzimy ani nie przechowujemy Twoich plików.</p>
 <h2>Co zbieramy</h2>
-<p>Podstawowe statystyki odwiedzin, a gdy poprosisz o dodatkowe style napisów albo je kupisz, także dane do zamówienia. Przy darmowych stylach prosimy o adres e-mail. Przetwarza go Sellf, nasz samodzielnie hostowany sklep, żeby potwierdzić adres, nadać dostęp i wysłać token licencyjny.</p>
-<p>Maile o naszych narzędziach to osobna, dobrowolna zgoda (domyślnie odznaczone pole). Darmowe style dostaniesz także bez niej. Jeśli się zgodzisz, wypiszesz się linkiem w każdym mailu.</p>
-<h2>Ochrona przed spamem</h2>
-<p>Formularz e-mail jest chroniony przez Altcha, przyjazne prywatności wyzwanie proof-of-work. Nie śledzi Cię.</p>
+<p>Podstawowe statystyki odwiedzin oraz to, co wpiszesz w formularzu albo w zamówieniu.</p>
+<h2>Formularze i e-mail</h2>
+<p>Wysyłając formularz, wiesz, że przekazujesz nam swoje dane, i zgadzasz się, żebyśmy użyli ich do tego, o co prosisz: żeby odpowiedzieć albo wysłać to, na co czekasz. Tak samo jest, gdy piszesz do nas e-mail. Podstawą jest art. 6 ust. 1 lit. b RODO (Twoja prośba lub umowa) albo lit. f (odpowiedź na wiadomość). Powiadomienia i maile z listy wysyłamy tylko za Twoją zgodą (lit. a), którą możesz w każdej chwili wycofać. Podanie danych jest dobrowolne, ale bez nich nie spełnimy prośby.</p>
+<p>Adres po darmowe style i dane zamówień obsługuje Sellf, nasz sklep, który działa na serwerze firmy Mikrus. Korzystamy też z usług Cloudflare i Amazon. Jeśli dane trafią poza Europejski Obszar Gospodarczy, chroni je Data Privacy Framework albo standardowe klauzule umowne.</p>
+<p>Niepotwierdzony adres usuwamy, gdy wygaśnie link z maila. Potwierdzony trzymamy, dopóki masz dostęp do stylów albo nie poprosisz o usunięcie, a dane z zakupów przez okres rozliczeń i przedawnienia roszczeń. Wiadomości trzymamy 12 miesięcy od ostatniego kontaktu.</p>
 <h2>Pliki cookie i pamięć lokalna</h2>
 <p>Za Twoją zgodą mierzymy ruch (Google Analytics); bez niej nie zapisujemy analitycznych plików cookie. Statystyki odwiedzin zbiera też nasz serwer Umami. Niewielka flaga (czy odblokowałeś dodatkowe style) jest przechowywana w pamięci lokalnej przeglądarki i nigdy nie opuszcza Twojego urządzenia.</p>
 <p>Gdy zamkniesz ogłoszenie na stronie, przeglądarka zapamięta to w swojej pamięci lokalnej (klucz <code>ogloszenia-zamkniete</code>), żeby nie pokazywać go ponownie. Zapisze też, kiedy ostatnio wyświetliła okno z ogłoszeniem (klucz <code>ogloszenia-okno</code>), żeby nie pojawiało się częściej niż raz na 7 dni. Te informacje nie są do nas wysyłane, a usuniesz je, czyszcząc dane strony w przeglądarce.</p>
-<h2>Kontakt</h2>
-<p>Pytania? Skontaktuj się z nami przez projekt na GitHubie.</p>`,
+<h2>Administrator danych i kontakt</h2>
+<p>Administratorem danych jest Paweł Jurczyk, prowadzący działalność pod marką TechSkills Academy. W sprawach danych napisz na <a href="mailto:kontakt@techskills.academy">kontakt@techskills.academy</a>. Pytania o samo narzędzie możesz też zadać przez projekt na GitHubie.</p>`,
     terms: `
 <p>To narzędzie jest udostępniane bezpłatnie, w stanie „takim jakie jest", bez żadnych gwarancji. Korzystasz z niego na własne ryzyko.</p>
 <h2>Twoje treści</h2>
