@@ -123,6 +123,7 @@ export const en: Dict = {
     source: 'Source on GitHub',
     tools: 'Tools',
     openSource: 'Open source',
+    author: { line: 'Website: Paweł Jurczyk, TechSkills Academy', order: 'I want a site like this', learn: 'I want to learn how' },
   },
   notFound: {
     title: 'Page not found — Captions',

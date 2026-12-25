@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import Ogloszenia from '../components/Ogloszenia.astro';
 import { getDict, localePath, type Locale } from '../i18n';
 
 interface Props {
@@ -15,6 +16,8 @@ const title = Astro.props.title ?? t.meta.title;
 // (TrackStack, instances/tsa); public/_c/consent.js is the fallback copy, written by TrackStack `sync`.
 const consentConfig = { policyHref: locale === 'pl' ? '/pl/privacy' : '/privacy' };
 const other: Locale = locale === 'en' ? 'pl' : 'en';
+const orderUrl = `https://techskills.academy${locale === 'en' ? '/en' : ''}/realizacje/#chce-strone`;
+const courseUrl = `https://sellf.techskills.academy/${locale}/p/${locale === 'en' ? 'course-website-with-ai' : 'kurs-strona-z-ai'}?utm_source=captions.techskills.academy&utm_medium=stopka`;
 ---
 
 <!doctype html>
@@ -31,6 +34,7 @@ const other: Locale = locale === 'en' ? 'pl' : 'en';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/json" id="visitor-prefs-config" set:html={JSON.stringify(consentConfig).replace(/</g, '\\u003c')} />
     <script is:inline src="/_c/consent.js"></script>
+    <Ogloszenia lang={locale} />
   </head>
   <body>
     <header class="site-header">
@@ -61,6 +65,11 @@ const other: Locale = locale === 'en' ? 'pl' : 'en';
           <a href="https://techskills.academy/#ekosystem">{t.footer.openSource}</a>
         </span>
       </div>
+      <p class="container footer-author">
+        <span>{t.footer.author.line} ·</span>
+        <span><a href={orderUrl}>{t.footer.author.order}</a> ·</span>
+        <a href={courseUrl}>{t.footer.author.learn}</a>
+      </p>
     </footer>
 
     <style>
@@ -118,7 +127,7 @@ const other: Locale = locale === 'en' ? 'pl' : 'en';
         justify-content: space-between;
         font-size: 0.85rem;
       }
-      .footer-links { display: inline-flex; gap: 1.25rem; }
+      .footer-links { display: inline-flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
       .footer-links a { color: var(--text-muted); }
       .footer-made { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
       .footer-brand {
@@ -128,6 +137,8 @@ const other: Locale = locale === 'en' ? 'pl' : 'en';
         border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       }
       .footer-brand:hover { border-bottom-color: var(--accent); }
+      .footer-author { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5em; margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-faint); }
+      .footer-author a { display: inline-flex; align-items: center; min-height: 24px; color: var(--text-muted); }
     </style>
   </body>
 </html>
