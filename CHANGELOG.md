@@ -24,7 +24,7 @@ First public release.
 
 ### Added
 - Word-level karaoke caption burn-in for videos — local Whisper transcription plus a
-  pluggable render engine by default.
+  pluggable render engine, no SaaS.
 - **ASS engine** (default): `ffmpeg` + `libass`, ~3s render for a 60s clip, slim image.
 - **HF engine** (`--engine hf`): Hyperframes (HTML+CSS+GSAP via headless Chromium) for
   CSS-perfect effects.
