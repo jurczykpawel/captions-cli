@@ -5,9 +5,10 @@ this file.)
 
 ## What this is
 
-A CLI that burns word-level karaoke captions onto videos, fully local: Whisper for
-speech-to-text, then a pluggable render engine. No SaaS. MIT-licensed, open-source companion
-to a TechSkills Academy guide on captioning video locally.
+The CLI burns word-level karaoke captions onto videos. By default, it transcribes locally
+with `whisper-cpp` and renders locally with Hyperframes. Selecting `--whisper openai` sends
+the extracted audio to the OpenAI transcription API. This MIT-licensed CLI accompanies
+a TechSkills Academy guide on captioning video locally.
 
 ## Stack & layout
 
@@ -72,10 +73,10 @@ export CLOUDFLARE_API_TOKEN=…  CLOUDFLARE_ACCOUNT_ID=…
 ./scripts/deploy-web.sh
 ```
 
-What it does: `install-pack.sh premium` (so basic+premium ship) → `bun run build` →
-upload the premium pack ZIP to R2 (`captions-premium` bucket, streamed by `/api/premium-zip`)
-→ `wrangler pages deploy dist --project-name captions --branch main`. A `trap` restores the
-free-only state on exit, so the tree never sits in a leaky state.
+If `packs/hf/premium` exists, the script installs the premium pack and restores the free
+pack on exit. It builds `apps/web`, uploads `dist-pack/captions-premium.zip` to the
+`captions-premium` R2 bucket if present, then deploys `dist` to the `captions` Pages project
+on branch `main`. A missing ZIP skips only the upload.
 
 **Why manual, not CI:** the paid packs (`packs/hf/{basic,premium}`, `_premium-assets.json`)
 are git-ignored and come from the private **reelstack-modules** sibling repo (see Preset packs

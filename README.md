@@ -4,12 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Bun](https://img.shields.io/badge/runtime-Bun%20%E2%89%A51.1-black)](https://bun.sh)
 
-**Burn word-level karaoke captions onto videos. Local Whisper + pluggable render engine. Zero SaaS.**
+**Burn word-level karaoke captions onto videos. Local by default.**
 
-A one-command CLI that does what Submagic / CapCut Pro / Veed / Descript do — transcribe audio
-with Whisper, then render an animated caption overlay onto your video. Difference: it runs on
-your machine, with open-source tools, with no monthly fee, and your video never leaves the
-laptop.
+The CLI transcribes audio with `whisper-cpp` and renders captions with Hyperframes.
+By default, both steps run on your machine and your audio and video stay there.
+Selecting `--whisper openai` sends the extracted audio to the OpenAI transcription API.
 
 ```bash
 captions reel.mp4                                   # free style (text)
@@ -37,7 +36,7 @@ You don't need to know how to code. You need [Docker Desktop](https://www.docker
 5. **Done.** A new `reel-captioned.mp4` appears next to your video. The first run downloads a
    ~140 MB speech model (one time); after that it's instant and fully offline.
 
-That's it — nothing is uploaded, no account, no subscription. Want other caption styles, a
+This command keeps your media local and requires no account. Want other caption styles, a
 one-line installer, or to run without Docker? See [Install](#install) below.
 
 ## Make it a real `captions` command
@@ -103,7 +102,7 @@ Creator is 24 USD/month. They all run [Whisper](https://github.com/openai/whispe
 since 2022) plus [ffmpeg](https://ffmpeg.org) (open-source since 2000). Your laptop has both.
 
 A 60-second reel transcribes in ~3 s on an M-series Mac, then the HF engine burns the
-captions. Free, offline, no watermark.
+captions. The default setup is free and works offline without a watermark.
 
 This CLI is the open-source companion to a TechSkills Academy guide on captioning video locally.
 Free, MIT-licensed, no watermark.
@@ -337,8 +336,8 @@ Three colour states per word are tracked by the HF engine: a GSAP timeline appli
 `.word--past` / `.word--active` / `.word--upcoming` classes per frame, and the preset's
 CSS rules style them.
 
-Both engines respect the same 3 colours: past = `--font-color`, active = `--color`,
-upcoming = `--upcoming` (defaults to past when omitted).
+HF presets can use three colours: past = `--font-color`, active = `--color`,
+upcoming = `--upcoming`. The free `text` preset keeps all words white.
 
 ## Whisper providers
 
@@ -387,7 +386,7 @@ dimmed grey and "fill in" as they're hit.
 
 ## Support
 
-captions-cli burns captions locally, so nobody charges you per minute of video. If it
+The default local workflow has no per-minute fees. If it
 saved you a captions subscription, it's taco time:
 
 [![🌮 Buy me a taco](https://img.shields.io/badge/🌮_Buy_me_a_taco-FFDD00)](https://sellf.techskills.academy/checkout/tip-captions-cli?utm_source=github&utm_medium=readme&utm_campaign=tip-jar)
